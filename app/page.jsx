@@ -338,6 +338,10 @@ function Booking() {
               </select>
             </div>
             <div className="field full">
+              <label htmlFor="arrivalTime">期待到店时间</label>
+              <input id="arrivalTime" name="arrivalTime" type="datetime-local" />
+            </div>
+            <div className="field full">
               <label htmlFor="message">宠物情况</label>
               <textarea id="message" name="message" placeholder="可填写体重、毛结、胆小、皮肤敏感等情况" />
             </div>
