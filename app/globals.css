@@ -506,15 +506,31 @@
       stroke-width: 3;
     }
 
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .reviews-carousel {
+      position: relative;
+      overflow: hidden;
+      margin-inline: calc((100vw - min(1120px, calc(100vw - 40px))) / -2);
+      padding: 4px calc((100vw - min(1120px, calc(100vw - 40px))) / 2) 18px;
+      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    }
+
+    .reviews-track {
+      display: flex;
+      width: max-content;
       gap: 16px;
+      animation: review-marquee 42s linear infinite;
+      will-change: transform;
+    }
+
+    .reviews-carousel:hover .reviews-track {
+      animation-play-state: paused;
     }
 
     .review {
+      width: 348px;
       min-height: 226px;
       padding: 24px;
+      flex: 0 0 auto;
     }
 
     .stars {
@@ -528,6 +544,27 @@
       margin-top: 18px;
       color: var(--aqua-deep);
       font-weight: 800;
+    }
+
+    @keyframes review-marquee {
+      from {
+        transform: translateX(0);
+      }
+
+      to {
+        transform: translateX(calc(-50% - 8px));
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reviews-carousel {
+        overflow-x: auto;
+        mask-image: none;
+      }
+
+      .reviews-track {
+        animation: none;
+      }
     }
 
     .contact {
@@ -712,10 +749,14 @@
       }
 
       .service-grid,
-      .reviews-grid,
       .process,
       .contact-layout {
         grid-template-columns: 1fr;
+      }
+
+      .reviews-carousel {
+        margin-inline: -20px;
+        padding-inline: 20px;
       }
 
       .promise-panel {
@@ -776,6 +817,15 @@
 
       .stat span {
         font-size: 12px;
+      }
+
+      .reviews-carousel {
+        margin-inline: -14px;
+        padding-inline: 14px;
+      }
+
+      .review {
+        width: min(82vw, 330px);
       }
 
       .booking-form {

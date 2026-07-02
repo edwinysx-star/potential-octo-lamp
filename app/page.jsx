@@ -92,7 +92,34 @@ const reviews = [
     body: "耳朵、皮肤、脚垫都会拍照说明，比只发一张洗完照片安心很多。",
     author: "团团主人",
   },
+  {
+    title: "“味道清爽不刺鼻”",
+    body: "洗完不是很浓的香精味，毛摸起来蓬松干净，家里老人也觉得舒服。",
+    author: "豆包主人",
+  },
+  {
+    title: "“老年犬也照顾得很稳”",
+    body: "会提前确认关节和心脏情况，中间还发了休息照片，整个过程很安心。",
+    author: "阿福主人",
+  },
+  {
+    title: "“会认真处理毛结”",
+    body: "没有为了省事直接剃短，而是先说明哪些能梳开，最后造型保留得很好。",
+    author: "奶盖主人",
+  },
+  {
+    title: "“预约沟通很顺”",
+    body: "到店前就确认了体型和服务时间，接回时也把下次护理重点讲清楚了。",
+    author: "可乐主人",
+  },
+  {
+    title: "“环境干净透明”",
+    body: "能看到工具分区和消毒记录，第一次带猫来洗也没有那么担心。",
+    author: "花卷主人",
+  },
 ];
+
+const reviewLoop = [...reviews, ...reviews];
 
 const petOptions = ["小型犬", "中大型犬", "猫咪", "其他宠物"];
 const serviceOptions = ["基础香浴", "造型精修", "皮毛SPA", "先咨询后决定"];
@@ -261,15 +288,17 @@ function Reviews() {
           <h2 id="reviews-title">让宠物愿意再来的洗护店</h2>
           <p>温柔、透明、干净，是我们最常收到的评价。</p>
         </div>
-        <div className="reviews-grid">
-          {reviews.map((review) => (
-            <article className="review" key={review.author}>
-              <div className="stars" aria-label="五星评价">★★★★★</div>
-              <h3>{review.title}</h3>
-              <p>{review.body}</p>
-              <small>{review.author}</small>
-            </article>
-          ))}
+        <div className="reviews-carousel" aria-label="顾客评价轮播">
+          <div className="reviews-track">
+            {reviewLoop.map((review, index) => (
+              <article className="review" key={`${review.author}-${index}`}>
+                <div className="stars" aria-label="五星评价">★★★★★</div>
+                <h3>{review.title}</h3>
+                <p>{review.body}</p>
+                <small>{review.author}</small>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>
